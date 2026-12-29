@@ -1,0 +1,186 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import RobotDiagram from '../components/RobotDiagram.astro';
+import robot from '../assets/mars-robot.jpg';
+import awards from '../assets/mars-awards.jpg';
+import dumping from '../assets/mars-dumping.jpg';
+import soldering from '../assets/mars-soldering.jpg';
+import rock from '../assets/mars-rock.jpg';
+import pit from '../assets/mars-pit.jpg';
+import pdb from '../assets/power-pdb.png';
+import devkit from '../assets/mars-devkit.png';
+import enable from '../assets/mars-enable-button.png';
+
+const nasa = 'https://www.nasa.gov/centers-and-facilities/kennedy/nasas-2026-lunabotics-winning-student-teams-engineering-lunar-future/';
+const uva = 'https://news.virginia.edu/node/388706';
+const uvaOctober = 'https://engineering.virginia.edu/news-events/news/uva-engineerings-mechatronics-and-robotics-society-competes-nasa-international-lunabotics-challenge';
+const mars = 'https://marsatuva.org/';
+const guidebook = 'https://fsi.ucf.edu/wp-content/uploads/sites/4/2026/09/2026_NASA_International_Lunabotics_Guidebook_v2.pdf';
+const guidebook2027 = 'https://astronautsmemorial-foundation.squarespace.com/s/Lunabotics-Guidebook-2027-10-12-27.pdf';
+const full = { widths: [500, 1000, 1440], sizes: '(max-width: 720px) 92vw, 760px' };
+const half = { widths: [400, 800], sizes: '(max-width: 720px) 45vw, 370px' };
+
+const sections = [
+  ['competition', 'The competition'],
+  ['scoring', 'How scoring works'],
+  ['national', '1st nationally'],
+  ['international', '3rd internationally'],
+  ['first-year', 'My first year'],
+  ['lead', 'Leading the sub-team'],
+  ['system', 'The electrical system'],
+  ['boards', 'Three custom boards'],
+  ['next', "What's next"],
+];
+const title = Object.fromEntries(sections);
+---
+<Base title="Experience" description="Luke Oliver's work with MARS, the University of Virginia robotics team that placed 1st nationally and 3rd internationally in NASA's 2026 Lunabotics competitions.">
+  <header class="project">
+    <h1>MARS robotics: 1st nationally, 3rd internationally</h1>
+    <p>The Mechatronics and Robotics Society (MARS) at UVA builds a robot for NASA's Lunabotics competitions. I'm one of the team's two Lunabotics electrical leads, and it's where I spend most of my time outside class.</p>
+    <div class="links"><a href={mars}>MARS website</a></div>
+  </header>
+
+  <div class="frame hero"><Image src={robot} alt="The MARS robot driving through grey simulated moon soil between two rocks, with its orange and blue drums raised" widths={[700, 1100, 1440]} sizes="(max-width: 1080px) 92vw, 1000px" loading="eager" /></div>
+
+  <dl class="facts">
+    <div><dt>of 47 teams at the US competition, May 2026</dt><dd>1st</dd></div>
+    <div><dt>of 7 teams at the international championship, October 2026</dt><dd>3rd</dd></div>
+    <div><dt>custom circuit board projects this year</dt><dd>3</dd></div>
+    <div><dt>new electrical members onboarded</dt><dd>50+</dd></div>
+  </dl>
+
+  <div class="body">
+    <aside>
+      <span>On this page</span>
+      {sections.map(([id, text]) => <a href={`#${id}`}>{text}</a>)}
+      <p>Electrical lead<br />May 2026 to present</p>
+      <p>Electrical member<br />September 2025 to May 2026</p>
+    </aside>
+    <article>
+      <h2 id="competition">{title.competition}</h2>
+      <p>Lunabotics asks university teams to build a robot that could help with construction on the moon. It has to dig up simulated lunar soil, carry it across a field of rocks and craters, and pile it into a protective wall called a berm.</p>
+      <p>Our robot, Bruno, digs with two rotating drums, one at each end. Turning a drum one way scoops soil in, and reversing it pours the soil back out.</p>
+      <figure>
+        <Image src={dumping} alt="The robot pouring simulated moon soil out of both drums" {...full} />
+        <figcaption>Bruno emptying its drums.</figcaption>
+      </figure>
+
+      <h2 id="scoring">{title.scoring}</h2>
+      <p>The biggest berm doesn't automatically win. Berm points are divided by the robot's mass and by the energy it uses, so a light, efficient robot can beat a larger one. This is how one 30-minute run was scored at the international championship:</p>
+      <table>
+        <thead><tr><th>Category</th><th>Points</th><th>Guidebook example</th></tr></thead>
+        <tbody>
+          <tr><td>Berm built per minute, per kg of robot</td><td>4.4 × cm³/min/kg</td><td>172.3</td></tr>
+          <tr><td>Berm built per minute, per watt-hour used</td><td>1.5 × cm³/min/Wh</td><td>107.7</td></tr>
+          <tr><td>Autonomy</td><td>Up to 600</td><td>75</td></tr>
+          <tr><td>Arena cameras</td><td>120 with none, 60 with one, 0 with two</td><td>60</td></tr>
+          <tr><td>Dust protection and clean operation</td><td>Up to 60</td><td>55</td></tr>
+          <tr><td><strong>Total</strong></td><td>0 if no berm is built</td><td><strong>470</strong></td></tr>
+        </tbody>
+      </table>
+      <p>The example is a 66 kg robot that builds a 77,551 cm³ berm (about 78 liters) using 36 Wh. Each team gets two runs, and <strong>both scores are added together</strong>.</p>
+      <p>The US competition scores construction in a similar way, but also gives points for using less wireless data. Its grand prize counts a systems engineering paper, a presentation and an industry outreach report too.</p>
+      <p>Source: <a href={guidebook}>2026 International Lunabotics guidebook (PDF)</a>, section 5.</p>
+
+      <h2 id="national">{title.national}</h2>
+      <p>MARS won the Off World Grand Prize, the top award at NASA's 2026 Lunabotics Challenge. I was one of 22 students on the competition team, from a club of 105.</p>
+      <p>We led the qualifying round in Orlando with 3,703 points, about 1,200 ahead of second place. Then, 12 minutes into our first run in the finals at Kennedy Space Center, a wheel broke off. The team kept going on three wheels, sometimes driving on the drums instead, and delivered three more loads. We switched to metal wheels for the second run and won.</p>
+      <ul class="awards">
+        <li>Off World Grand Prize <span>1st overall</span></li>
+        <li>Construction <span>2nd place</span></li>
+        <li>Caterpillar Autonomy Award <span>2nd place</span></li>
+        <li>Systems Engineering Paper <span>2nd place</span></li>
+        <li>Innovation Award <span>Winner</span></li>
+        <li>Mission Excellence <span>Special recognition</span></li>
+      </ul>
+      <figure class="portrait">
+        <Image src={awards} alt="The 2026 MARS team in front of the NASA globe, holding a trophy, plaques and a Caterpillar check" widths={[500, 1000]} sizes="(max-width: 620px) 92vw, 560px" />
+        <figcaption>The team with our awards at Kennedy Space Center, May 2026.</figcaption>
+      </figure>
+      <p>Read more: <a href="https://marsatuva.org/about/2026">the team's full story</a>, <a href={nasa}>NASA's results</a> and <a href={uva}>UVA Today</a>.</p>
+
+      <h2 id="international">{title.international}</h2>
+      <p>The win earned us one of two US places at the first NASA International Lunabotics Championship, held October 26 to 29 in Orlando. Seven teams were invited from the US, India, Australia and the UK.</p>
+      <p>I was an electrical lead by then. Minutes before inspection, I tracked down bad connections in the auxiliary battery and remote enable circuits. A robot that fails inspection isn't allowed to run.</p>
+      <figure>
+        <div class="pair">
+          <Image src={soldering} alt="Two team members soldering wires at an outdoor table covered in tools" {...half} />
+          <Image src={pit} alt="Team members working around the robot on a table full of parts" {...half} />
+        </div>
+        <figcaption>Repairs and preparation at the international championship.</figcaption>
+      </figure>
+      <p>In our second run, the robot got stuck on a rock and we lost most of the run. Because both runs count, that was a costly failure, but we still finished 3rd overall.</p>
+      <figure>
+        <Image src={rock} alt="The robot tilted and stuck on a rock in the arena, with its orange drum on the ground and its blue drum in the air" {...full} />
+        <figcaption>Bruno stuck on the rock during our second run.</figcaption>
+      </figure>
+      <p>We also won the Rock Star Award and 1st place in the social media challenge.</p>
+      <p>Read more: <a href={uvaOctober}>UVA Engineering</a>.</p>
+
+      <h2 id="first-year">{title['first-year']}</h2>
+      <p>I joined in September 2025 and worked on the robot's embedded software, written in C. An ESP32-S3 microcontroller sat between the main computer, an NVIDIA Jetson, and the motors.</p>
+      <ul>
+        <li><strong>Communication:</strong> I worked on the UART and CAN code that carried data from six Kraken X60 motors, through the ESP32, to the Jetson.</li>
+        <li><strong>Telemetry:</strong> I helped define the data packets for motor temperature, current, voltage and position.</li>
+        <li><strong>Remote e-stop:</strong> I wrote early test code for stopping the motors remotely.</li>
+      </ul>
+      <h2 id="lead">{title.lead}</h2>
+      <p>I became an electrical lead in May 2026. Our goals come straight from the scoring: lighter electronics and lower power use both raise the score for every berm we build. The third goal is more reliable motor control.</p>
+      <ul>
+        <li><strong>Design:</strong> I write requirements, review schematics and present our work at the team's design reviews.</li>
+        <li><strong>Testing:</strong> I plan how each board gets tested, and manage safety and reliability testing for the robot.</li>
+        <li><strong>Teaching:</strong> I've helped onboard more than 50 new members, with lectures on computer architecture, C and soldering.</li>
+      </ul>
+
+      <h2 id="system">{title.system}</h2>
+      <p>I designed this year's electrical architecture. The main battery runs the motors and sensors, while the onboard computer has its own supply, so a heavy motor load shouldn't restart it.</p>
+      <figure class="diagram">
+        <div tabindex="0" role="group" aria-label="Robot electrical architecture diagram"><RobotDiagram /></div>
+        <figcaption>Red lines are power, light lines are data, and the dashed line is wireless. The boxes with bright outlines are the boards we're designing.<span class="swipe"> Swipe sideways to see it all.</span></figcaption>
+      </figure>
+      <p>Motor control is also moving from the ESP32 to the onboard computer, through a USB-to-CAN adapter. Last year, timing problems on the ESP32 could shut down the whole motor network. I'm assisting with that project.</p>
+
+      <h2 id="boards">{title.boards}</h2>
+      <h3>Power distribution board</h3>
+      <p>This board replaces an off-the-shelf power hub to save space and weight, which counts directly toward the score. I drew the schematic and layout for the current version, along with a second board to test it. Neither has been built yet.</p>
+      <figure class="board">
+        <a href="/projects/power-pdb/"><Image src={pdb} alt="3D render of the green power distribution board, with the battery lugs in the center and motor outputs on both sides" {...full} /></a>
+        <figcaption>Power distribution board. <a href="/projects/power-pdb/">See it in 3D</a></figcaption>
+      </figure>
+
+      <h3>ESP32 devkit</h3>
+      <p>The devkit puts the ESP32 and all its connectors on one board, replacing a development board plugged into an adapter. I lead the project and planned the tests for the first version, which worked over USB but failed on its barrel jack power input.</p>
+      <p>I found that the 15 V to 5 V regulator overheated within two minutes. The team then traced the full failure:</p>
+      <ul>
+        <li>The regulator was a linear type, which burns off extra voltage as heat. Going from 15 V to 5 V wastes about two thirds of the power.</li>
+        <li>As it overheated, its 5 V output sagged.</li>
+        <li>That starved the next regulator, so the ESP32's 3.3 V supply fell to 2.4 V.</li>
+      </ul>
+      <p>Version 2 uses a buck converter instead, which wastes far less power. I also asked for test points and spare pins, because the first board was hard to probe. An Tiet designed the new version, and its layout was finished in December 2026.</p>
+      <figure class="board">
+        <Image src={devkit} alt="3D render of the second ESP32 devkit, with connectors around the edges and the ESP32 at the top" {...full} />
+        <figcaption>ESP32 devkit, version 2.</figcaption>
+      </figure>
+
+      <h3>Enable button</h3>
+      <p>This board turns the robot on and off remotely, with physical buttons as a backup. Last year's version was hand-wired and lived in a plastic food container.</p>
+      <p>I lead the project and reviewed the design. A small latch circuit made from one logic chip remembers whether the robot should be on. It passed all nine steps of its simulation test, and the layout was finished in December 2026.</p>
+      <figure class="board">
+        <Image src={enable} alt="3D render of the enable button board, with on and off buttons at the bottom" {...full} />
+        <figcaption>Enable button board, designed by a five-person team including me.</figcaption>
+      </figure>
+
+      <h2 id="next">{title.next}</h2>
+      <ul>
+        <li>Build and test all three boards.</li>
+        <li>Install them in the robot and test the full system.</li>
+        <li>Compete again in 2027. The <a href={guidebook2027}>new guidebook</a> raises the most a run can earn for autonomy from 600 points to 1,400.</li>
+      </ul>
+    </article>
+  </div>
+</Base>
+
+<script>
+  import '../scripts/section-list';
+</script>

@@ -1,0 +1,50 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection, render } from 'astro:content';
+import BoardViewer from '../../components/BoardViewer.astro';
+import Base from '../../layouts/Base.astro';
+
+export async function getStaticPaths() {
+  const projects = await getCollection('projects', (p) => !!p.body?.trim());
+  return projects.map((project) => ({ params: { id: project.id }, props: { project } }));
+}
+const { project } = Astro.props;
+const { title, summary, tools, repo, repoLabel, video, cover, coverAlt, coverStyle, facts, boards } = project.data;
+const { Content, headings } = await render(project);
+---
+<Base title={title} description={summary}>
+  <header class="project">
+    <a class="back" href="/#projects">All projects</a>
+    <h1>{title}</h1>
+    <p>{summary}</p>
+    <div class="links">
+      {repo && <a href={repo}>{repoLabel}</a>}
+      {video && <a href={`https://youtu.be/${video}`}>Demo on YouTube</a>}
+    </div>
+  </header>
+
+  {boards.length > 0 ? (
+    <BoardViewer boards={boards} />
+  ) : video ? (
+    <iframe class="video" src={`https://www.youtube-nocookie.com/embed/${video}`} title={`${title} demo video`} allow="encrypted-media; picture-in-picture; fullscreen" loading="lazy"></iframe>
+  ) : cover && (
+    <div class={`frame hero ${coverStyle}`}><Image src={cover} alt={coverAlt} widths={[700, 1100, 2000]} sizes="(max-width: 1080px) 92vw, 1000px" /></div>
+  )}
+
+  {facts.length > 0 && (
+    <dl class="facts">{facts.map((f) => <div><dt>{f.label}</dt><dd>{f.value}</dd></div>)}</dl>
+  )}
+
+  <div class="body">
+    <aside>
+      <span>On this page</span>
+      {headings.filter((h) => h.depth === 2).map((h) => <a href={`#${h.slug}`}>{h.text}</a>)}
+      <p>Built with {tools.join(', ')}</p>
+    </aside>
+    <article><Content /></article>
+  </div>
+</Base>
+
+<script>
+  import '../../scripts/section-list';
+</script>

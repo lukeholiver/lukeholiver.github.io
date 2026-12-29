@@ -1,0 +1,75 @@
+---
+// Redrawn from the team's November 2026 preliminary design review.
+---
+<svg viewBox="0 0 944 424" role="img" aria-labelledby="arch-title" font-size="17" font-family="inherit" text-anchor="middle">
+  <title id="arch-title">Robot electrical architecture. The main battery feeds the power board through a power analyzer, e-stop and enable button. The power board supplies the sensors and motor controllers. The onboard computer has its own power bank, talks to the ESP32 devkit, LiDAR and cameras, and controls the motors through a CAN-to-USB adapter.</title>
+  <defs>
+    <marker id="arch-p" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L8 4L0 8Z" fill="var(--accent)" /></marker>
+    <marker id="arch-d" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L8 4L0 8Z" fill="#d6d6d3" /></marker>
+  </defs>
+  <g fill="none" stroke="var(--accent)" stroke-width="2" marker-end="url(#arch-p)">
+    <path d="M244 36H260" />
+    <path d="M370 36H384" />
+    <path d="M494 36H508" />
+    <path d="M564 62V98" />
+    <path d="M564 152V203" />
+    <path d="M510 138H190V203" />
+    <path d="M316 138V203" />
+    <path d="M440 138V203" />
+    <path d="M714 152V203" />
+    <path d="M590 257V310" />
+    <path d="M542 257V290H482V310" />
+    <path d="M728 257V310" />
+    <path d="M745 257V290H842V310" />
+    <path d="M768 250H934V414H22V259" />
+  </g>
+  <g fill="none" stroke="#d6d6d3" stroke-width="2" marker-end="url(#arch-d)">
+    <path d="M510 114H54V203" />
+    <path d="M110 231H134" marker-start="url(#arch-d)" />
+    <path d="M570 257V310" />
+    <path d="M528 257V276H460V310" />
+    <path d="M620 231H644V338H658" marker-start="url(#arch-d)" />
+    <path d="M700 259V310" marker-start="url(#arch-d)" />
+    <path d="M758 259V276H866V310" marker-start="url(#arch-d)" />
+    <path d="M770 234H922V396H40V259" marker-start="url(#arch-d)" />
+    <path d="M316 396V259" />
+    <path d="M408 396V259" />
+    <path d="M770 216H854V154" stroke-dasharray="6 5" marker-start="url(#arch-d)" />
+  </g>
+  <g fill="var(--ink)">
+    <rect x="136" y="10" width="108" height="52" rx="4" fill="var(--panel)" stroke="var(--line)" stroke-width="1" />
+    <text x="190" y="32">Main<tspan x="190" dy="20">battery</tspan></text>
+    <rect x="262" y="10" width="108" height="52" rx="4" fill="var(--panel)" stroke="var(--line)" stroke-width="1" />
+    <text x="316" y="32">Power<tspan x="316" dy="20">analyzer</tspan></text>
+    <rect x="386" y="10" width="108" height="52" rx="4" fill="var(--panel)" stroke="var(--line)" stroke-width="1" />
+    <text x="440" y="42">E-stop</text>
+    <rect x="510" y="10" width="108" height="52" rx="4" fill="var(--panel)" stroke="var(--ink)" stroke-width="2" />
+    <text x="564" y="32">Enable<tspan x="564" dy="20">button</tspan></text>
+    <rect x="510" y="100" width="108" height="52" rx="4" fill="var(--panel)" stroke="var(--ink)" stroke-width="2" />
+    <text x="564" y="122">Power<tspan x="564" dy="20">board</tspan></text>
+    <rect x="660" y="100" width="108" height="52" rx="4" fill="var(--panel)" stroke="var(--line)" stroke-width="1" />
+    <text x="714" y="122">Power<tspan x="714" dy="20">bank</tspan></text>
+    <rect x="800" y="100" width="108" height="52" rx="4" fill="var(--panel)" stroke="var(--line)" stroke-width="1" />
+    <text x="854" y="122">Mission<tspan x="854" dy="20">control</tspan></text>
+    <rect x="0" y="205" width="108" height="52" rx="4" fill="var(--panel)" stroke="var(--ink)" stroke-width="2" />
+    <text x="54" y="227">ESP32<tspan x="54" dy="20">devkit</tspan></text>
+    <rect x="136" y="205" width="108" height="52" rx="4" fill="var(--panel)" stroke="var(--line)" stroke-width="1" />
+    <text x="190" y="227">Other<tspan x="190" dy="20">sensors</tspan></text>
+    <rect x="262" y="205" width="108" height="52" rx="4" fill="var(--panel)" stroke="var(--line)" stroke-width="1" />
+    <text x="316" y="237">LiDAR</text>
+    <rect x="386" y="205" width="108" height="52" rx="4" fill="var(--panel)" stroke="var(--line)" stroke-width="1" />
+    <text x="440" y="227">Depth<tspan x="440" dy="20">cameras</tspan></text>
+    <rect x="510" y="205" width="108" height="52" rx="4" fill="var(--panel)" stroke="var(--line)" stroke-width="1" />
+    <text x="564" y="227">Motor<tspan x="564" dy="20">controllers</tspan></text>
+    <rect x="660" y="205" width="108" height="52" rx="4" fill="var(--panel)" stroke="var(--line)" stroke-width="1" />
+    <text x="714" y="227">Onboard<tspan x="714" dy="20">computer</tspan></text>
+    <rect x="424" y="312" width="96" height="52" rx="4" fill="var(--panel)" stroke="var(--line)" stroke-width="1" />
+    <text x="472" y="344">Motors</text>
+    <rect x="532" y="312" width="96" height="52" rx="4" fill="var(--panel)" stroke="var(--line)" stroke-width="1" />
+    <text x="580" y="334">Linear<tspan x="580" dy="20">actuators</tspan></text>
+    <rect x="660" y="312" width="108" height="52" rx="4" fill="var(--panel)" stroke="var(--line)" stroke-width="1" />
+    <text x="714" y="334">CAN-to-USB<tspan x="714" dy="20">adapter</tspan></text>
+    <rect x="800" y="312" width="108" height="52" rx="4" fill="var(--panel)" stroke="var(--line)" stroke-width="1" />
+    <text x="854" y="334">Web<tspan x="854" dy="20">cameras</tspan></text>
+  </g>
+</svg>

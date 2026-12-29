@@ -1,0 +1,38 @@
+---
+import '@fontsource/ibm-plex-sans/400.css';
+import '@fontsource/ibm-plex-sans/600.css';
+import '../styles/global.css';
+import { site, links } from '../site';
+
+interface Props { title?: string; description?: string }
+const { title, description = site.description } = Astro.props;
+const fullTitle = title ? `${title} | ${site.name}` : site.name;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <nav class="wrap" aria-label="Main">
+      <a class="home" href="/">{site.name}</a>
+      <span>
+        <a href="/experience/">Experience</a>
+        <a href="/#projects">Projects</a>
+        {links.map((l) => <a href={l.href}>{l.label}</a>)}
+      </span>
+    </nav>
+    <main class="wrap"><slot /></main>
+    <footer class="wrap">
+      <span>{site.name}</span>
+      <span>{links.map((l) => <a href={l.href}>{l.label}</a>)}</span>
+    </footer>
+  </body>
+</html>

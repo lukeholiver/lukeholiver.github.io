@@ -1,0 +1,45 @@
+---
+import { Image } from 'astro:assets';
+interface Props { boards: { label: string; model: string; poster: ImageMetadata; alt: string }[] }
+const { boards } = Astro.props;
+---
+<board-viewer class="viewer">
+  <div class="stage" tabindex="0" role="application" aria-label="3D board viewer. Drag or use the arrow keys to rotate, click then scroll to zoom.">
+    {boards.map((b, i) => <div class="poster" hidden={i > 0}><Image src={b.poster} alt={b.alt} widths={[700, 1100, 1800]} sizes="(max-width: 1080px) 92vw, 1000px" loading={i ? 'lazy' : 'eager'} /></div>)}
+  </div>
+  <p class="status" role="status">Loading 3D model</p>
+  <div class="tools">
+    <div role="group" aria-label="Board" hidden={boards.length < 2}>
+      {boards.map((b, i) => <button type="button" data-model={b.model} aria-pressed={i === 0 ? 'true' : 'false'}>{b.label}</button>)}
+    </div>
+    <div role="group" aria-label="View">
+      <button type="button" data-view="angle">Angle</button>
+      <button type="button" data-view="top">Top</button>
+      <button type="button" data-view="bottom">Bottom</button>
+      <button type="button" data-parts aria-pressed="true">Parts</button>
+    </div>
+  </div>
+</board-viewer>
+
+<script>
+  // The 3D code is only downloaded once the viewer is on screen.
+  class BoardViewer extends HTMLElement {
+    connectedCallback() {
+      const seen = new IntersectionObserver(async ([entry]) => {
+        if (!entry.isIntersecting) return;
+        seen.disconnect();
+        const status = this.querySelector('.status')!;
+        try {
+          const { start } = await import('../scripts/board-viewer');
+          start(this);
+        } catch (e) {
+          console.error(e);
+          status.textContent = '3D view is not available in this browser.';
+          this.querySelectorAll<HTMLElement>('[aria-label=View]').forEach((el) => (el.hidden = true));
+        }
+      });
+      seen.observe(this);
+    }
+  }
+  customElements.define('board-viewer', BoardViewer);
+</script>

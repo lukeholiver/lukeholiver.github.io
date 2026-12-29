@@ -1,0 +1,46 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import { site, links } from '../site';
+import team from '../assets/mars-team.jpg';
+
+const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+// Projects without a write-up yet link to their GitHub repo instead.
+const href = (p: (typeof projects)[number]) => (p.body?.trim() ? `/projects/${p.id}/` : p.data.repo);
+const rest = projects.filter((p) => !p.data.featured).length;
+---
+<Base>
+  <section class="intro">
+    <h1>{site.name}</h1>
+    {site.bio.map((text) => <p>{text}</p>)}
+    <div class="links">{links.map((l) => <a href={l.href}>{l.label}</a>)}</div>
+  </section>
+
+  <a class="card mars" href="/experience/">
+    <Image src={team} alt="Nine MARS team members, some in white dust suits, standing behind the robot with its orange and blue digging drums" widths={[500, 1000, 1440]} sizes="(max-width: 1080px) 92vw, 1000px" loading="eager" />
+    <div>
+      <h2>MARS robotics: 1st nationally, 3rd internationally</h2>
+      <p>Our robot won NASA's 2026 Lunabotics Challenge, then took 3rd at the international championship. I'm an electrical lead, and I run three custom circuit board projects for the next robot.</p>
+      <span>More about MARS</span>
+    </div>
+  </a>
+
+  <h2 id="projects">Projects</h2>
+  <div class:list={["grid", { three: rest % 3 === 0 }]}>
+    {projects.map((p) => (
+      <a class:list={['card', { featured: p.data.featured }]} href={href(p)}>
+        <div class={`frame ${p.data.coverStyle}`}>
+          {p.data.cover
+            ? <Image src={p.data.cover} alt={p.data.coverAlt} widths={[500, 1000, 1600]} sizes={p.data.featured ? '(max-width: 1080px) 92vw, 620px' : '(max-width: 640px) 92vw, 500px'} loading="lazy" />
+            : <span>Picture to come</span>}
+        </div>
+        <div>
+          <h3>{p.data.title}</h3>
+          <p>{p.data.summary}</p>
+          <small>{p.data.tools.join(', ')}</small>
+        </div>
+      </a>
+    ))}
+  </div>
+</Base>
