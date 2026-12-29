@@ -1,9 +1,7 @@
 name: Deploy to GitHub Pages
 on:
-  # Publishing is manual while the site is under review.
-  # To publish on every push, uncomment the next two lines.
-  # push:
-  #   branches: [main]
+  push:
+    branches: [main]
   workflow_dispatch:
 permissions:
   contents: read
