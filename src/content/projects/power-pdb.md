@@ -1,6 +1,6 @@
 ---
 title: Power distribution board
-summary: A board I designed that takes one 4S LiPo battery and powers a competition robot's motors, cameras and LiDAR, plus a second board to test it.
+summary: A board I designed that takes one 4S LiPo battery and powers a competition robot's actuators, cameras and LiDAR, plus a second board to test it.
 tools: [KiCad, ESP32-S3]
 order: 2
 featured: true
@@ -44,7 +44,7 @@ Every output has its own fuse, so one fault shouldn't take down the rest of the 
 
 ## Layout
 
-The motor side carries the most current, so it uses wide copper areas instead of traces. At the 60 A peak, the battery copper should lose about 2.2 W, assuming 2 oz copper.
+The motor side carries the most current, so it uses wide copper areas instead of traces. With 2 oz copper pours, the battery side should lose about 2.2 W at the 60 A peak.
 
 ![Front copper layer, with large battery areas in the center and the three converters on the left](../../assets/power-pdb-layout-front.png)
 
