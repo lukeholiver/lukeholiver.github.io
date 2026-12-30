@@ -96,9 +96,20 @@ export function start(el: HTMLElement) {
           const m = o.material as MeshStandardMaterial;
           if (m.userData.ready) return;
           m.userData.ready = true;
+          let top: Object3D | null = o;
+          while (top && top.name !== 'parts') top = top.parent;
+          if (top) {
+            // Part colours are already linear. Only metals marked in the file keep a metal finish.
+            const metal = m.metalness > 0 && m.metalness < 1;
+            m.metalness = metal ? m.metalness : 0.05;
+            m.roughness = metal ? m.roughness : 0.5;
+            // Tone mapping washes out mid tones, so deepen them a little.
+            if (!metal) m.color.setRGB(m.color.r ** 1.4, m.color.g ** 1.4, m.color.b ** 1.4);
+            return;
+          }
           const { r, g, b } = m.color;
           const pad = (r > 0.6 && b < 0.05) || (r === 0.5 && g === 0.5 && b === 0.5);
-          // KiCad writes display colours where glTF expects linear ones.
+          // KiCad writes display colours for the board itself where glTF expects linear ones.
           if (pad) m.color.set(0xd9a93a);
           else m.color.convertSRGBToLinear();
           m.metalness = pad ? 0.7 : 0.05;

@@ -21,7 +21,7 @@ I designed and built every layer of this computer without tutorials or reference
 
 1. The **assembler**, written in C, turns the program into machine code in two passes, resolving labels along the way.
 2. The **simulator**, also in C, runs that machine code one instruction at a time, so I know the right answer before touching hardware.
-3. The **loader** sends the same bytes to the FPGA over UART.
+3. The **loader**, a short Python script, sends the same bytes to the FPGA over UART.
 4. The **CPU**, written in Verilog, runs the program. Switches choose which register to show on the display.
 
 ## Instruction set
@@ -83,7 +83,7 @@ The incoming signal isn't synchronized to the 100 MHz clock, so it passes throug
 
 ![Placed design on the FPGA with the critical path highlighted](../../assets/fpga-layout.png)
 
-The design meets timing at 100 MHz with 0.007 ns of setup slack. The critical path appears to run from the program counter, through memory and the multiplier, into the register file. No instruction actually uses that path, since there is no multiply-immediate, but the timing analysis can't know that.
+In Vivado, the design meets timing at 100 MHz with 0.007 ns of setup slack. The critical path appears to run from the program counter, through memory and the multiplier, into the register file. No instruction actually uses that path, since there is no multiply-immediate, but the timing analysis can't know that.
 
 Memory is built from LUTs instead of block RAM. The CPU reads from four addresses asynchronously, while block RAM reads are synchronous and limited to two ports.
 

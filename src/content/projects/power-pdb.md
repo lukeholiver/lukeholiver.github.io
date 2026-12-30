@@ -13,7 +13,7 @@ boards:
   - { label: Power board, model: /models/power-pdb.glb, poster: ../../assets/power-pdb.png, alt: Top view of the power distribution board }
   - { label: Test board, model: /models/pdb-test-board.glb, poster: ../../assets/pdb-test-board.png, alt: Top view of the voltage and temperature test board }
 facts:
-  - { value: '8', label: 'motor channels, each with a 30 A fuse' }
+  - { value: '8', label: 'actuator channels, each with a 30 A fuse' }
   - { value: 60 A, label: 'design peak, for about 15 seconds' }
   - { value: '3', label: 'buck converters, one 12 V and two 5 V' }
   - { value: '12', label: signals the test board is designed to log }
@@ -23,12 +23,12 @@ facts:
 
 This board is the power hub for a robot built by the [Mechatronics and Robotics Society](/experience/) at UVA. A 14.8 V battery connects to two large lugs, and the board splits it into everything the robot needs:
 
-- **Eight motor channels** at battery voltage
+- **Eight actuator channels** at battery voltage
 - **12 V** for the LiDAR
 - **Two 5 V USB ports** for the OAK-D cameras, plus a spare 5 V header
 - **A fused battery feed** for a voltmeter
 
-I designed the schematic and layout for both boards. For the power board, I used an earlier design by Josalin Wang as a reference, and Patrick Hamilton helped with some of the buck converter calculations.
+I designed the schematic and layout for both boards in KiCad. For the power board, I used an earlier design by Josalin Wang as a reference, and Patrick Hamilton helped with some of the buck converter calculations.
 
 **Status:** both layouts are finished. The boards haven't been ordered or tested yet, so the currents and losses below are design figures.
 
@@ -40,17 +40,17 @@ Each block of the circuit has its own box: battery input, fuses, the three buck 
 
 [Open the full schematic (PDF)](/schematics/power-pdb.pdf)
 
-Every output has its own fuse, so one fault shouldn't take down the rest of the robot. An LED after each motor fuse and at each converter's output shows what's working at a glance.
+Every output has its own fuse, so one fault shouldn't take down the rest of the robot. An LED after each actuator fuse and at each converter's output shows what's working at a glance.
 
 ## Layout
 
-The motor side carries the most current, so it uses wide copper areas instead of traces. With 2 oz copper pours, the battery side should lose about 2.2 W at the 60 A peak.
+The actuator side carries the most current, so it uses wide copper areas instead of traces. With 2 oz copper pours, the battery side should lose about 2.2 W at the 60 A peak.
 
 ![Front copper layer, with large battery areas in the center and the three converters on the left](../../assets/power-pdb-layout-front.png)
 
-The gap in the back copper is deliberate. Motor current returns through one side and the cameras and LiDAR through the other. The two grounds meet at a single point, which keeps motor current out of the sensors' ground.
+The gap in the back copper is deliberate. Actuator current returns through one side and the cameras and LiDAR through the other. The two grounds meet at a single point, which keeps actuator current out of the sensors' ground.
 
-![Back copper layer, split into a motor return area and a signal ground area](../../assets/power-pdb-layout-back.png)
+![Back copper layer, split into an actuator return area and a signal ground area](../../assets/power-pdb-layout-back.png)
 
 ## Test board
 
@@ -74,3 +74,5 @@ To find out how the power board behaves under load, I designed a second board to
 - Order and assemble both boards.
 - Power up from a current-limited supply before connecting a battery.
 - Measure voltage drop and temperature under load, then compare them with the calculated figures.
+
+<small>WAGO terminal 3D model by WAGO and CADENAS, licensed under [CC BY-ND 4.0](https://creativecommons.org/licenses/by-nd/4.0/).</small>

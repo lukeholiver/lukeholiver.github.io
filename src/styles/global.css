@@ -85,8 +85,8 @@ aside { position: sticky; top: 28px; align-self: start; display: grid; gap: 8px;
 aside a { text-decoration: none; color: var(--muted); }
 aside a:hover { color: var(--ink); }
 aside a[aria-current] { color: var(--ink); font-weight: 600; }
-aside span { font-size: 14px; color: var(--muted); }
-aside p { margin-top: 14px; color: var(--muted); }
+aside .here { justify-self: start; margin-bottom: 6px; text-decoration: underline 2px var(--accent); }
+aside .here:hover { color: var(--accent); }
 article > * { max-width: 68ch; }
 article > * + * { margin-top: 18px; }
 article h2 { margin-top: 60px; }
@@ -132,9 +132,7 @@ article figcaption { margin-top: 10px; color: var(--muted); font-size: 15px; }
   .grid, .grid.three, .card.featured, .body { grid-template-columns: minmax(0, 1fr); }
   .card.featured { gap: 16px; }
   .body { gap: 36px; margin-top: 44px; }
-  aside { position: static; }
-  aside span, aside a { display: none; }
-  aside p { margin-top: 0; }
+  aside { display: none; }
   .intro { padding-block: 36px 52px; }
   .stage { aspect-ratio: 4 / 3; }
   nav span { gap: 4px 16px; font-size: 16px; }

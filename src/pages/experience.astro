@@ -52,10 +52,8 @@ const title = Object.fromEntries(sections);
 
   <div class="body">
     <aside>
-      <span>On this page</span>
+      <a class="here" href="#top">On this page</a>
       {sections.map(([id, text]) => <a href={`#${id}`}>{text}</a>)}
-      <p>Electrical lead<br />May 2026 to present</p>
-      <p>Electrical member<br />September 2025 to May 2026</p>
     </aside>
     <article>
       <h2 id="competition">{title.competition}</h2>
@@ -119,12 +117,18 @@ const title = Object.fromEntries(sections);
       <p>Read more: <a href={uvaOctober}>UVA Engineering</a>.</p>
 
       <h2 id="first-year">{title['first-year']}</h2>
-      <p>I joined in September 2025 and worked on the robot's embedded software, written in C. An ESP32-S3 microcontroller sat between the main computer, an NVIDIA Jetson, and the motors.</p>
+      <p>I joined in September 2025 as an electrical member. I worked on both the robot's wiring and its embedded software.</p>
+      <h3>Wiring harness</h3>
+      <p>I did a lot of the work on the harness that connects the robot's electronics. I soldered XT90 power connectors, crimped others, and routed wires so that none of them pulled on a connection. A connection under tension can work loose while the robot drives and digs.</p>
+      <p>I also helped inspect the robot after competition runs. I checked the wiring for damage, inspected the motors and cleaned off the regolith, the simulated moon soil that covers the robot.</p>
+      <h3>Embedded software</h3>
+      <p>The software was written in C. An ESP32-S3 microcontroller sat between the main computer, an NVIDIA Jetson, and the motors.</p>
       <ul>
         <li><strong>Communication:</strong> I worked on the UART and CAN code that carried data from six Kraken X60 motors, through the ESP32, to the Jetson.</li>
         <li><strong>Telemetry:</strong> I helped define the data packets for motor temperature, current, voltage and position.</li>
         <li><strong>Remote e-stop:</strong> I wrote early test code for stopping the motors remotely.</li>
       </ul>
+
       <h2 id="lead">{title.lead}</h2>
       <p>I became an electrical lead in May 2026. Our goals come straight from the scoring: lighter electronics and lower power use both raise the score for every berm we build. The third goal is more reliable motor control.</p>
       <ul>
@@ -145,7 +149,7 @@ const title = Object.fromEntries(sections);
       <h3>Power distribution board</h3>
       <p>This board replaces an off-the-shelf power hub to save space and weight, which counts directly toward the score. I drew the schematic and layout for the current version, along with a second board to test it. Neither has been built yet.</p>
       <figure class="board">
-        <a href="/projects/power-pdb/"><Image src={pdb} alt="3D render of the green power distribution board, with the battery lugs in the center and motor outputs on both sides" {...full} /></a>
+        <a href="/projects/power-pdb/"><Image src={pdb} alt="3D render of the green power distribution board, with the battery lugs in the center and actuator outputs on both sides" {...full} /></a>
         <figcaption>Power distribution board. <a href="/projects/power-pdb/">See it in 3D</a></figcaption>
       </figure>
 

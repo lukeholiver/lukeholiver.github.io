@@ -16,7 +16,7 @@ facts:
 
 ## Overview
 
-The goal of this lab was a waveform that holds 2.5 V for a quarter second, 1.5 V for half a second and 0.5 V for a quarter second, then repeats. I designed the circuit, calculated every component value, simulated it in KiCad, then built and measured it.
+The goal of this lab was a waveform that holds 2.5 V for a quarter second, 1.5 V for half a second and 0.5 V for a quarter second, then repeats. I designed the circuit, calculated every component value, simulated it in KiCad, then built it on a breadboard and measured it with an Analog Discovery 2.
 
 The voltages came out close to target. The timing didn't, and working out why was the most useful part of the project.
 

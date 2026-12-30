@@ -20,7 +20,7 @@ facts:
 
 A boost converter turns a low voltage into a higher one. This one raises 5 V to 12 V to light an LED, using a 555 timer to control the switching.
 
-It was a three-person project for a circuits course. **I designed the PCB layout**, taught my teammates to solder, took measurements and wrote the discussion and conclusion. Jake Woodside calculated the component values, soldered and took measurements. Dylan Gorecki ran the simulations and helped with the calculations and soldering.
+It was a three-person project for a circuits course. **I designed the PCB layout** in KiCad, taught my teammates to solder, took measurements with an oscilloscope and wrote the discussion and conclusion. Jake Woodside calculated the component values, soldered and took measurements. Dylan Gorecki ran the simulations and helped with the calculations and soldering.
 
 ![Assembled boost converter board under test, with its LED lit](../../assets/boost-converter.jpg)
 

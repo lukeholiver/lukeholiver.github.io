@@ -59,13 +59,34 @@ I replaced the buffers with a multiplexer made of AND and OR gates, and split th
 
 ## Running on an FPGA
 
-The top-level design adds memory, a display driver and a clock generator. A switch selects between two clock modes:
+The CPU only has an address bus, a data bus and a few control signals. To run it on the Basys 3, I wrote a top-level design that adds everything around it:
 
-- **Automatic**, at 40 Hz
-- **Step**, one clock cycle per button press, with 10 ms of debouncing so one press counts once
+- **Memory:** 32 bytes, loaded with a program when the FPGA is configured
+- **Output register:** catches anything the CPU stores to address 31
+- **Display driver:** shows that value in hex on the right two digits of the 7-segment display
+- **Clock generator:** slows the board's 100 MHz clock down to 40 Hz, or steps it by hand
+
+### Controls
+
+| Control | What it does |
+|---|---|
+| Switch `SW0` down | Automatic mode: the CPU runs by itself at 40 Hz |
+| Switch `SW0` up | Step mode: the CPU waits for the step button |
+| Up button `BTNU` | In step mode, runs one clock cycle per press |
+| Center button `BTNC` | Resets the CPU and clears the display |
+
+Step mode makes it possible to follow an instruction one state at a time. Buttons bounce, which could turn one press into several clock cycles, so the design only accepts a press after the signal has been steady for 10 ms.
+
+The reset signal is synchronized to the CPU's own clock. In step mode that clock only moves when I press the button, so resetting means holding `BTNC` and pressing `BTNU` three times.
+
+I expected to need a rule that the mode could only change while reset was held, in case switching produced a clock pulse that was too short. It turned out not to be an issue.
+
+### Demo program
+
+The program is a timer that counts from 0 to 10 and back down, then repeats. At 40 Hz, each number stays on the display for about a second. There is no timer hardware behind that: the delay is just the time the instructions take, about 40 clock cycles per count.
 
 ## Verification
 
-The CPU, clock generator and debouncer each have a testbench. The CPU's testbench runs a timer program that counts from 0 to 10 and back down, over and over, and resets it partway through to check that it starts again from zero.
+The CPU, clock generator and debouncer each have a testbench that runs in Icarus Verilog. The CPU's testbench runs a timer program that counts from 0 to 10 and back down, over and over, and resets it partway through to check that it starts again from zero.
 
 I also validated the full design on the Basys 3.

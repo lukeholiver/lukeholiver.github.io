@@ -9,7 +9,7 @@ export async function getStaticPaths() {
   return projects.map((project) => ({ params: { id: project.id }, props: { project } }));
 }
 const { project } = Astro.props;
-const { title, summary, tools, repo, repoLabel, video, cover, coverAlt, coverStyle, facts, boards } = project.data;
+const { title, summary, repo, repoLabel, video, cover, coverAlt, coverStyle, facts, boards } = project.data;
 const { Content, headings } = await render(project);
 ---
 <Base title={title} description={summary}>
@@ -37,9 +37,8 @@ const { Content, headings } = await render(project);
 
   <div class="body">
     <aside>
-      <span>On this page</span>
+      <a class="here" href="#top">On this page</a>
       {headings.filter((h) => h.depth === 2).map((h) => <a href={`#${h.slug}`}>{h.text}</a>)}
-      <p>Built with {tools.join(', ')}</p>
     </aside>
     <article><Content /></article>
   </div>
